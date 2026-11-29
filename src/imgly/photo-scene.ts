@@ -79,6 +79,9 @@ export async function setImageSource(
 ): Promise<void> {
   engine.editor.setGlobalScope('design/arrange' as any, 'Allow');
   const imageFill = engine.block.getFill(pageBlock);
+  if (imageFill == null) {
+    throw new Error('The page has no fill to show the photo in.');
+  }
   const { height, width } = size ?? (await getImageSize(imageSrc));
   engine.block.setWidth(pageBlock, width);
   engine.block.setHeight(pageBlock, height);

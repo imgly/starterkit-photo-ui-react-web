@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { forwardRef } from 'react';
+import type { ComponentProps } from 'react';
 import classes from './AdjustmentsBarButton.module.css';
 
 interface AdjustmentsBarButtonProps {
@@ -7,12 +7,16 @@ interface AdjustmentsBarButtonProps {
   isActive?: boolean;
   iconColor?: string;
   onClick?: () => void;
+  ref?: ComponentProps<'button'>['ref'];
 }
 
-const AdjustmentsBarButton = forwardRef<
-  HTMLButtonElement,
-  AdjustmentsBarButtonProps
->(({ children, isActive, iconColor, onClick }, ref) => {
+const AdjustmentsBarButton = ({
+  children,
+  isActive,
+  iconColor,
+  onClick,
+  ref
+}: AdjustmentsBarButtonProps) => {
   return (
     <button
       className={classNames(classes.wrapper, {
@@ -25,7 +29,5 @@ const AdjustmentsBarButton = forwardRef<
       {children}
     </button>
   );
-});
-
-AdjustmentsBarButton.displayName = 'AdjustmentsBarButton';
+};
 export default AdjustmentsBarButton;

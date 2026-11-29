@@ -183,9 +183,7 @@ export function EditorProvider({
     selectedImageUrl
   };
 
-  return (
-    <EditorContext.Provider value={value}>{children}</EditorContext.Provider>
-  );
+  return <EditorContext value={value}>{children}</EditorContext>;
 }
 
 export function useEditor(): EditorContextValue {
